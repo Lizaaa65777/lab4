@@ -1,0 +1,78 @@
+Started by user Elizaveta
+Obtained Jenkinsfile from git git@github.com:Lizaaa65777/lab4.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/lib/jenkins/workspace/ml_pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+using credential github-ssh-key
+ > git rev-parse --resolve-git-dir /var/lib/jenkins/workspace/ml_pipeline/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url git@github.com:Lizaaa65777/lab4.git # timeout=10
+Fetching upstream changes from git@github.com:Lizaaa65777/lab4.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.34.1'
+using GIT_SSH to set credentials SSH key for GitHub
+Verifying host key using known hosts file
+ > git fetch --tags --force --progress -- git@github.com:Lizaaa65777/lab4.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision c97d562046bf6050bd690f838fc8739cfeee3f07 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f c97d562046bf6050bd690f838fc8739cfeee3f07 # timeout=10
+Commit message: "Создайте файл Jenkinsfile"
+ > git rev-list --no-walk c97d562046bf6050bd690f838fc8739cfeee3f07 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Download)
+[Pipeline] build
+Scheduling project: download
+Starting building: download #3
+Build download #3 completed: SUCCESS
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Train)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/download
+[Pipeline] {
+[Pipeline] build
+Scheduling project: train_model
+Starting building: train_model #2
+Build train_model #2 completed: SUCCESS
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] build
+Scheduling project: deploy
+Starting building: deploy #2
+Build deploy #2 completed: SUCCESS
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Health Check)
+[Pipeline] build
+Scheduling project: healthy
+Starting building: healthy #2
+Build healthy #2 completed: SUCCESS
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
